@@ -13,6 +13,12 @@ const App = () => {
       ...prev,
     { id: Math.random() , title:title },
   ]);
+
+
+  const deleteMovie = (id: number) => {
+           setMovies((prev) => prev.filter((movie) => movie.id !== id));
+       };
+
   setTitle("");
    }
   return (
