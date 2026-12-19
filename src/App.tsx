@@ -24,6 +24,11 @@ const App = () => {
         value={title}
         />
         <button onClick={ addMovie }>Add movie</button>
+          {movies.map(movie => (
+              <div
+                  key={ movie.id }>
+                  { movie.title }</div>
+          ))}
       </div>
   );
 };
