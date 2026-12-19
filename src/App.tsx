@@ -22,20 +22,33 @@ const App = () => {
         setMovies(prev => prev.filter(movie => movie.id !== id));
     };
 
+    const editMovie = (id: number, newTitle: string) => {
+        setMovies(prev => prev.map(movie => {
+            if (movie.id === id) {
+                return { ...movie, title: newTitle };
+            }
+
+            return movie;
+        }));
+    };
+
     return (
         <div>
             <h1>Список фильмов</h1>
 
             <input
-                onChange={(e) => setTitle(e.target.value)}
                 value={title}
+                onChange={e => setTitle(e.target.value)}
             />
 
             <button onClick={addMovie}>Add movie</button>
 
             {movies.map(movie => (
                 <div key={movie.id}>
-                    {movie.title}
+                    <input
+                        value={movie.title}
+                        onChange={e => editMovie(movie.id, e.target.value)}
+                    />
 
                     <button onClick={() => deleteMovie(movie.id)}>
                         Delete
