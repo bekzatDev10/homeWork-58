@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import MovieItem from "./components/MovieItem";
 
 interface Movie {
@@ -19,11 +19,11 @@ const App = () => {
         setTitle("");
     };
 
-    const deleteMovie = (id: number) => {
+    const deleteMovie = useCallback((id: number) => {
         setMovies(prev => prev.filter(movie => movie.id !== id));
-    };
+    }, []);
 
-    const editMovie = (id: number, newTitle: string) => {
+    const editMovie = useCallback((id: number, newTitle: string) => {
         setMovies(prev => prev.map(movie => {
             if (movie.id === id) {
                 return { ...movie, title: newTitle };
@@ -31,7 +31,7 @@ const App = () => {
 
             return movie;
         }));
-    };
+    }, []);
 
     return (
         <div>
