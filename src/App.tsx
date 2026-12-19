@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import MovieItem from "./components/MovieItem";
+import Jokes from "./components/Jokes";
 
 interface Movie {
     id: number;
@@ -36,6 +37,7 @@ const App = () => {
     return (
         <div>
             <h1>Список фильмов</h1>
+
             <input
                 value={title}
                 onChange={e => setTitle(e.target.value)}
@@ -52,6 +54,8 @@ const App = () => {
                     deleteMovie={deleteMovie}
                 />
             ))}
+
+            <Jokes />
         </div>
     );
 };
