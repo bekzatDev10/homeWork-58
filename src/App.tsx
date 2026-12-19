@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MovieItem from "./components/MovieItem";
 
 interface Movie {
     id: number;
@@ -44,16 +45,13 @@ const App = () => {
             <button onClick={addMovie}>Add movie</button>
 
             {movies.map(movie => (
-                <div key={movie.id}>
-                    <input
-                        value={movie.title}
-                        onChange={e => editMovie(movie.id, e.target.value)}
-                    />
-
-                    <button onClick={() => deleteMovie(movie.id)}>
-                        Delete
-                    </button>
-                </div>
+                <MovieItem
+                    key={movie.id}
+                    id={movie.id}
+                    title={movie.title}
+                    editMovie={editMovie}
+                    deleteMovie={deleteMovie}
+                />
             ))}
         </div>
     );
