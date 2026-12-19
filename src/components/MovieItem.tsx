@@ -14,7 +14,6 @@ const MovieItem = memo(({ id, title, editMovie, deleteMovie }: Props) => {
                 value={title}
                 onChange={e => editMovie(id, e.target.value)}
             />
-
             <button onClick={() => deleteMovie(id)}>
                 Delete
             </button>
