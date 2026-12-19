@@ -1,23 +1,17 @@
 import { useState, useCallback } from "react";
+import type { Movie } from "./types";
+import MovieForm from "./components/MovieForm";
 import MovieItem from "./components/MovieItem";
 import Jokes from "./components/Jokes";
 
-interface Movie {
-    id: number;
-    title: string;
-}
-
 const App = () => {
-    const [title, setTitle] = useState("");
     const [movies, setMovies] = useState<Movie[]>([]);
 
-    const addMovie = () => {
+    const addMovie = (title: string) => {
         setMovies(prev => [
             ...prev,
             { id: Math.random(), title }
         ]);
-
-        setTitle("");
     };
 
     const deleteMovie = useCallback((id: number) => {
@@ -26,10 +20,10 @@ const App = () => {
 
     const editMovie = useCallback((id: number, newTitle: string) => {
         setMovies(prev => prev.map(movie => {
+
             if (movie.id === id) {
                 return { ...movie, title: newTitle };
             }
-
             return movie;
         }));
     }, []);
@@ -37,13 +31,7 @@ const App = () => {
     return (
         <div>
             <h1>Список фильмов</h1>
-
-            <input
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-            />
-
-            <button onClick={addMovie}>Add movie</button>
+            <MovieForm onAdd={addMovie} />
 
             {movies.map(movie => (
                 <MovieItem

@@ -11,8 +11,7 @@ const Jokes = () => {
     const [joke, setJoke] = useState("");
 
     useEffect(() => {
-        getJoke().then(setJoke);
-    }, []);
+        getJoke().then(setJoke)}, []);
 
     const loadJoke = () => {
         getJoke().then(setJoke);

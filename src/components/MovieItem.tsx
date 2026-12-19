@@ -1,8 +1,7 @@
 import { memo } from "react";
+import type { Movie } from "../types";
 
-interface Props {
-    id: number;
-    title: string;
+interface Props extends Movie {
     editMovie: (id: number, title: string) => void;
     deleteMovie: (id: number) => void;
 }
